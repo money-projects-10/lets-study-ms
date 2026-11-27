@@ -9,6 +9,7 @@ import {
 import { Link } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
 import Header from '@/components/Header';
+import DemoCta from '@/components/DemoCta';
 import Footer from '@/components/Footer';
 import BrandSelect from '@/components/BrandSelect';
 
@@ -218,6 +219,9 @@ const EngineeringMathematics = () => {
             <p className="text-xl text-muted-foreground leading-relaxed max-w-2xl mx-auto font-medium">
               Comprehensive training for GATE and Semester exams (JU, MAKAUT & More). Excellence in technical foundations.
             </p>
+            <div className="mt-8">
+              <DemoCta course="Engineering Mathematics" />
+            </div>
           </motion.div>
         </div>
       </section>

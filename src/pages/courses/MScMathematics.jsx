@@ -9,6 +9,7 @@ import {
 import { Link } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
 import Header from '@/components/Header';
+import DemoCta from '@/components/DemoCta';
 import Footer from '@/components/Footer';
 import BrandSelect from '@/components/BrandSelect';
 
@@ -291,6 +292,9 @@ const MScMathematics = () => {
             <p className="text-xl text-muted-foreground leading-relaxed max-w-2xl mx-auto">
               Master entrance exams for India's most prestigious mathematics programs with specialized university-aligned preparation.
             </p>
+            <div className="mt-8">
+              <DemoCta course="M.Sc Mathematics Entrances" />
+            </div>
           </motion.div>
         </div>
       </section>

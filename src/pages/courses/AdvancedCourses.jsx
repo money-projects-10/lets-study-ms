@@ -6,6 +6,7 @@ import {
   Library, GraduationCap, Sigma, Binary, Box, Layers, Book
 } from 'lucide-react';
 import Header from '@/components/Header';
+import DemoCta from '@/components/DemoCta';
 import Footer from '@/components/Footer';
 import BrandSelect from '@/components/BrandSelect';
 
@@ -676,6 +677,9 @@ const AdvancedCourses = () => {
             <p className="text-xl text-muted-foreground leading-relaxed max-w-2xl mx-auto font-medium">
               Specialized higher-order mathematics for doctoral aspirants and research excellence.
             </p>
+            <div className="mt-8">
+              <DemoCta course="Personalised Coaching" />
+            </div>
           </motion.div>
         </div>
       </section>

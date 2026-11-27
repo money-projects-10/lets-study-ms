@@ -8,6 +8,7 @@ import {
 import { Link } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
 import Header from '@/components/Header';
+import DemoCta from '@/components/DemoCta';
 import Footer from '@/components/Footer';
 import BrandSelect from '@/components/BrandSelect';
 
@@ -198,6 +199,9 @@ const SemesterBatch = () => {
             <p className="text-xl text-muted-foreground leading-relaxed max-w-2xl mx-auto">
               Excel in your semester exams with targeted preparation aligned perfectly with your university syllabus.
             </p>
+            <div className="mt-8">
+              <DemoCta course="Semester Batch" />
+            </div>
           </motion.div>
         </div>
       </section>

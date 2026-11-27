@@ -8,6 +8,7 @@ import {
 import { Link } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
 import Header from '@/components/Header';
+import DemoCta from '@/components/DemoCta';
 import Footer from '@/components/Footer';
 import BrandSelect from '@/components/BrandSelect';
 
@@ -509,6 +510,9 @@ const MTechDataScience = () => {
             <p className="text-xl text-muted-foreground leading-relaxed max-w-2xl mx-auto font-medium">
               Specialized interdisciplinary preparation for the world's most sought-after research and technology programs.
             </p>
+            <div className="mt-8">
+              <DemoCta course="M.Tech / Data Science / M.Sc Economics Entrances" />
+            </div>
           </motion.div>
         </div>
       </section>

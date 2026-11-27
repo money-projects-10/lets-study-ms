@@ -10,6 +10,7 @@ import {
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import CourseCardRow from '@/components/CourseCardRow';
+import DemoCta from '@/components/DemoCta';
 import { courses as courseData } from '@/data/site';
 
 // Details open on hover with a mouse, and on tap on touch screens (which have no hover).
@@ -454,7 +455,9 @@ const Home = () => {
                 </div>
               </button>
 
-
+              <div className="mt-4">
+                <DemoCta>Book a Free Demo Class</DemoCta>
+              </div>
             </motion.div>
           </motion.div>
         </div>
