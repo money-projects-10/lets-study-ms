@@ -18,6 +18,9 @@ import About from '@/pages/About';
 import Terms from '@/pages/Terms';
 import Privacy from '@/pages/Privacy';
 import CustomCursor from '@/components/CustomCursor';
+import DemoBooking from '@/pages/DemoBooking';
+import MobileDemoBar from '@/components/MobileDemoBar';
+import { captureUtm } from '@/lib/demo';
 import ScrollProgress from '@/components/ScrollProgress';
 import { AnimatePresence } from 'framer-motion';
 
@@ -28,10 +31,15 @@ function App() {
     try { localStorage.removeItem('theme'); } catch { /* storage unavailable */ }
   }, []);
 
+  // Keep UTM tags from the landing URL for the demo booking form
+  useEffect(() => {
+    captureUtm();
+  }, []);
+
   // The router is supplied by the caller: BrowserRouter in main.jsx, StaticRouter when prerendering.
   return (
     <>
-      <div className="min-h-screen bg-background text-foreground selection:bg-primary selection:text-white noise-bg overflow-x-hidden">
+      <div className="min-h-screen bg-background text-foreground selection:bg-primary selection:text-white noise-bg overflow-x-hidden pb-20 md:pb-0">
         <CustomCursor />
         <ScrollProgress />
         <AnimatePresence mode="wait">
@@ -43,6 +51,7 @@ function App() {
             <Route path="/about" element={<About />} />
             <Route path="/terms" element={<Terms />} />
             <Route path="/privacy" element={<Privacy />} />
+            <Route path="/demo" element={<DemoBooking />} />
             <Route path="/courses/foundation-batch" element={<FoundationBatch />} />
             <Route path="/courses/semester-batch" element={<SemesterBatch />} />
             <Route path="/courses/msc-mathematics" element={<MScMathematics />} />
@@ -54,6 +63,7 @@ function App() {
           </Routes>
         </AnimatePresence>
         <ChatBot />
+        <MobileDemoBar />
         <Toaster />
       </div>
     </>

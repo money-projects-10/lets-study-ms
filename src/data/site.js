@@ -117,6 +117,7 @@ export const pages = [
   { path: '/login', title: "Study Material | Let's Study MS" },
   { path: '/terms', title: "Terms of Use | Let's Study MS" },
   { path: '/privacy', title: "Privacy Policy | Let's Study MS" },
+  { path: '/demo', title: "Book a Free Demo Class | Let's Study MS" },
   ...courses.map((c) => ({ path: c.path, title: `${c.name} | Let's Study MS` })),
 ];
 
