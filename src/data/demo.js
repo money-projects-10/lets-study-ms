@@ -3,8 +3,8 @@
 // Supabase Edge Function that receives bookings (supabase/functions/demo-booking).
 // Both values are public by design: the anon key only allows calling this function.
 // The service role key and email keys are secrets and stay on the server.
-export const DEMO_ENDPOINT = 'https://YOUR_PROJECT_REF.supabase.co/functions/v1/demo-booking';
-export const DEMO_SUPABASE_ANON_KEY = 'YOUR_SUPABASE_ANON_KEY';
+export const DEMO_ENDPOINT = 'https://jdevuogasotpdaqqkmnf.supabase.co/functions/v1/demo-booking';
+export const DEMO_SUPABASE_ANON_KEY = 'sb_publishable_-OXP4jHS9yqFniTFGtkmag_w-qY9keJ';
 
 // Institute contacts (shown to students and used in the WhatsApp link).
 export const DEMO_ALERT_EMAIL = 'letsstudy2022bu@gmail.com';
