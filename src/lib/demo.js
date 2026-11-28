@@ -1,4 +1,4 @@
-import { DEMO_ENDPOINT, DEMO_WHATSAPP_NUMBER } from '@/data/demo';
+import { DEMO_ENDPOINT, DEMO_SUPABASE_ANON_KEY, DEMO_WHATSAPP_NUMBER } from '@/data/demo';
 
 const UTM_KEYS = ['utm_source', 'utm_medium', 'utm_campaign'];
 const UTM_STORE = 'demo_utm';
@@ -46,11 +46,14 @@ export function validateBooking(values) {
 }
 
 export async function submitBooking(payload) {
-  // text/plain avoids a CORS preflight, which Apps Script cannot answer.
   const res = await fetch(DEMO_ENDPOINT, {
     method: 'POST',
-    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-    body: JSON.stringify({ type: 'demo_booking', ...payload }),
+    headers: {
+      'Content-Type': 'application/json',
+      apikey: DEMO_SUPABASE_ANON_KEY,
+      Authorization: `Bearer ${DEMO_SUPABASE_ANON_KEY}`,
+    },
+    body: JSON.stringify(payload),
   });
   let data = null;
   try {

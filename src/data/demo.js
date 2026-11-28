@@ -1,9 +1,10 @@
 // Demo class booking: all the settings in one place.
 
-// Same Google Apps Script web app the contact form uses. It writes to the same Google Sheet
-// (tab "Demo bookings"). The URL is public by design; secrets (WhatsApp token) live in Apps Script.
-export const DEMO_ENDPOINT =
-  'https://script.google.com/macros/s/AKfycbxPqQRzSOVM1ZaG18WxQn9VyZTOiGliJ5-qOFhK3bP7jpNfA3Q9xtOj_yBjY9R8n0zMEA/exec';
+// Supabase Edge Function that receives bookings (supabase/functions/demo-booking).
+// Both values are public by design: the anon key only allows calling this function.
+// The service role key and email keys are secrets and stay on the server.
+export const DEMO_ENDPOINT = 'https://YOUR_PROJECT_REF.supabase.co/functions/v1/demo-booking';
+export const DEMO_SUPABASE_ANON_KEY = 'YOUR_SUPABASE_ANON_KEY';
 
 // Institute contacts (shown to students and used in the WhatsApp link).
 export const DEMO_ALERT_EMAIL = 'letsstudy2022bu@gmail.com';

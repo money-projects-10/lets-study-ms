@@ -62,6 +62,7 @@ const DemoBookingForm = ({ defaultCourse = '', sourcePage = '/demo', onClose }) 
       email: values.email.trim(),
       phone: `+91${normalizePhone(values.phone)}`,
       course: values.course,
+      consent: true,
       source_page: sourcePage,
       ...getUtm(),
     };
