@@ -116,8 +116,11 @@ function cleanBooking(d: Record<string, unknown>): Booking | null {
   };
 }
 
-function dbHeaders() {
-  return { apikey: SERVICE_KEY, Authorization: `Bearer ${SERVICE_KEY}` };
+// New-style keys (sb_secret_...) are sent only in the apikey header. Old JWT-style keys also go in Authorization.
+function dbHeaders(): Record<string, string> {
+  const headers: Record<string, string> = { apikey: SERVICE_KEY };
+  if (!SERVICE_KEY.startsWith('sb_')) headers.Authorization = `Bearer ${SERVICE_KEY}`;
+  return headers;
 }
 
 async function countRecent(column: 'email' | 'phone', value: string): Promise<number> {
