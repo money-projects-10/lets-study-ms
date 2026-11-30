@@ -8,7 +8,8 @@
 //   DEMO_ALERT_EMAIL   optional, defaults to the institute email
 
 const SUPABASE_URL = Deno.env.get('SUPABASE_URL') ?? '';
-const SERVICE_KEY = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY') ?? '';
+// DEMO_DB_KEY is a secret key you set yourself (secrets set DEMO_DB_KEY=...). Falls back to the automatic key.
+const SERVICE_KEY = Deno.env.get('DEMO_DB_KEY') ?? Deno.env.get('SUPABASE_SERVICE_ROLE_KEY') ?? '';
 const RESEND_KEY = Deno.env.get('RESEND_API_KEY') ?? '';
 const FROM_EMAIL = Deno.env.get('DEMO_FROM_EMAIL') ?? '';
 const ALERT_EMAIL = Deno.env.get('DEMO_ALERT_EMAIL') ?? 'letsstudy2022bu@gmail.com';
