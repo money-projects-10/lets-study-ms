@@ -6,6 +6,7 @@ import { Button } from '@/components/ui/button';
 import { useToast } from '@/components/ui/use-toast';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
+import DemoCta from '@/components/DemoCta';
 
 const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxPqQRzSOVM1ZaG18WxQn9VyZTOiGliJ5-qOFhK3bP7jpNfA3Q9xtOj_yBjY9R8n0zMEA/exec";
 
@@ -108,6 +109,9 @@ const ContactUs = () => {
             <p className="text-xl text-muted-foreground max-w-2xl mx-auto leading-relaxed">
               Have questions about our batches? We're here to help you on your mathematical journey.
             </p>
+            <div className="mt-8">
+              <DemoCta>Book a Free Demo Class</DemoCta>
+            </div>
           </motion.div>
         </div>
       </section>

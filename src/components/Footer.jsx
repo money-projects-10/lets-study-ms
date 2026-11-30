@@ -122,6 +122,7 @@ const Footer = () => {
               <li><button onClick={() => handleScrollToSection('team')} className={link}>Mentors</button></li>
               <li><Link to="/login" onClick={() => window.scrollTo(0, 0)} className={link}>Study Material</Link></li>
               <li><Link to="/contact" onClick={() => window.scrollTo(0, 0)} className={link}>Admissions</Link></li>
+              <li><Link to="/demo" onClick={() => window.scrollTo(0, 0)} className={link}>Book a Free Demo</Link></li>
             </ul>
           </div>
 

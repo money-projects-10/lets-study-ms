@@ -39,6 +39,7 @@ const Header = () => {
     { label: 'Testimonials', action: () => scrollToSection('success-stories') },
     { label: 'Team', action: () => scrollToSection('team') },
     { label: 'Contact Us', path: '/contact' },
+    { label: 'Book a Free Demo', path: '/demo' },
   ];
 
   return (
