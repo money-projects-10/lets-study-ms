@@ -439,26 +439,6 @@ const Home = () => {
               shaping the analytical minds of tomorrow."
             </motion.p>
 
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ delay: 1, duration: 1 }}
-              className="mt-16 flex flex-col items-center"
-            >
-              <button
-                onClick={() => document.getElementById('courses').scrollIntoView({ behavior: 'smooth' })}
-                className="group relative px-8 py-4 bg-primary text-primary-foreground rounded-full font-bold overflow-hidden transition-all hover:pr-12"
-              >
-                <span className="relative z-10">EXPLORE COURSES</span>
-                <div className="absolute right-4 top-1/2 -translate-y-1/2 opacity-0 group-hover:opacity-100 transition-all">
-                  <ArrowRight size={20} />
-                </div>
-              </button>
-
-              <div className="mt-4">
-                <DemoCta>Book a Free Demo Class</DemoCta>
-              </div>
-            </motion.div>
           </motion.div>
         </div>
       </section>
@@ -510,6 +490,10 @@ const Home = () => {
               }))}
             />
           </motion.div>
+
+          <div className="mt-12 flex justify-center">
+            <DemoCta>Book a Free Demo Class</DemoCta>
+          </div>
         </div>
       </section>
 
