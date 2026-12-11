@@ -55,7 +55,7 @@
     "globals": "^17.14.0",
     "postcss": "^8.4.49",
     "tailwindcss": "^3.4.17",
-    "terser": "^5.37.0",
+    "terser": "^5.51.3",
     "turndown": "^7.2.5",
     "vite": "^8.3.6"
   },
