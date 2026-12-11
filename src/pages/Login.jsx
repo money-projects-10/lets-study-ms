@@ -117,14 +117,14 @@ const Login = () => {
       </Helmet>
 
       <Header />
+      <main id="main-content">
 
       <div className="py-24">
         {/* Page Header */}
         <div className="container mx-auto px-4 mb-16 text-center">
           <motion.div
-            initial={{ opacity: 0, y: -20 }}
+            initial={false}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
           >
             <h1 className="text-3xl sm:text-4xl md:text-5xl break-words font-black text-primary mb-6 shimmer-text tracking-tight">Study Repository</h1>
             <p className="text-muted-foreground max-w-2xl mx-auto text-lg leading-relaxed">
@@ -136,9 +136,10 @@ const Login = () => {
 
         {/* Grid Section */}
         <div className="container mx-auto px-4">
+          <h2 className="sr-only">Study material by course</h2>
           <motion.div
             variants={containerVariants}
-            initial="hidden"
+            initial={false}
             animate="visible"
             className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"
           >
@@ -191,9 +192,10 @@ const Login = () => {
         </div>
       </div>
 
+      </main>
       <Footer />
     </div>
   );
 };
 
-export default Login;
+export default Login;

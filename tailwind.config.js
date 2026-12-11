@@ -58,7 +58,7 @@ module.exports = {
 				},
 			},
 			fontFamily: {
-				display: ['Outfit', 'system-ui', 'sans-serif'],
+				display: ['"Outfit Variable"', 'Outfit', 'system-ui', 'sans-serif'],
 				accent: ['"Playfair Display"', 'Georgia', 'serif'],
 				quote: ['"Cormorant Garamond"', 'Georgia', 'serif'],
 			},

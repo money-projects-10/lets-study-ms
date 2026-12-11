@@ -40,9 +40,8 @@ const InfoPage = ({ path, title, metaTitle, description, eyebrow, intro, updated
             <div className="absolute bottom-0 right-1/4 w-56 h-56 bg-gold/15 rounded-full blur-[80px]" />
           </div>
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={false}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
             className="container mx-auto max-w-3xl text-center relative z-10"
           >
             {eyebrow && <p className="text-xs uppercase tracking-widest font-bold text-gold-ink">{eyebrow}</p>}

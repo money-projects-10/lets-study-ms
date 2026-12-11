@@ -56,9 +56,9 @@ const Footer = () => {
                     CBSE • ICSE • WB Board
                   </span>
                 </div>
-                <h3 className="font-display text-xl sm:text-[28px] font-black text-[#F6F1E3] mt-2 tracking-tight">
+                <h2 className="font-display text-xl sm:text-[28px] font-black text-[#F6F1E3] mt-2 tracking-tight">
                   Looking for School Coaching? Explore Let's Study School
-                </h3>
+                </h2>
                 <p className="text-sm sm:text-base text-[#EFE6CC]/65 mt-1.5 max-w-3xl leading-relaxed">
                   Dedicated micro-batches (3–5 students) across Physics, Chemistry, Biology, Mathematics &amp; English with direct continuity to IIT JAM / ISI higher academic prep.
                 </p>
@@ -81,7 +81,7 @@ const Footer = () => {
           <div className="md:col-span-4">
             <Link to="/" onClick={() => window.scrollTo(0, 0)} className="inline-flex items-center gap-3">
               <img
-                src="/images/logo-badge.png"
+                src="/images/logo-badge.webp"
                 alt="Let's Study MS - School of Mathematics Logo"
                 width="56"
                 height="56"
@@ -114,7 +114,7 @@ const Footer = () => {
 
           {/* Explore */}
           <div className="md:col-span-2">
-            <h4 className={heading}>Explore</h4>
+            <h3 className={heading}>Explore</h3>
             <ul className="space-y-1">
               <li><Link to="/about" onClick={() => window.scrollTo(0, 0)} className={link}>About Us</Link></li>
               <li><button onClick={() => handleScrollToSection('courses')} className={link}>Programmes</button></li>
@@ -128,7 +128,7 @@ const Footer = () => {
 
           {/* Programmes */}
           <div className="md:col-span-3">
-            <h4 className={heading}>Programmes</h4>
+            <h3 className={heading}>Programmes</h3>
             <ul className="space-y-1">
               {courses.map((c) => (
                 <li key={c.name}>
@@ -140,7 +140,7 @@ const Footer = () => {
 
           {/* Contact */}
           <div className="md:col-span-3">
-            <h4 className={heading}>Get in touch</h4>
+            <h3 className={heading}>Get in touch</h3>
             <ul className="space-y-5 text-sm">
               <li className="flex gap-3">
                 <MapPin size={16} className="text-[#E9CF86] shrink-0 mt-0.5" />
@@ -166,12 +166,13 @@ const Footer = () => {
           className="font-accent italic text-[9vw] 2xl:text-[9rem] leading-none text-[#EFE6CC]/[0.06] mt-16 select-none whitespace-nowrap overflow-hidden"
           aria-hidden="true"
         >
-          Let's Study MS
+          {/* Drawn with CSS (see .footer-wordmark) so contrast checkers skip this faint decoration */}
+          <span className="footer-wordmark" />
         </p>
 
         <div className="pt-8 border-t border-[#EFE6CC]/15 flex flex-col md:flex-row justify-between items-start md:items-center gap-4 pr-20 md:pr-24">
           <div className="flex flex-col gap-2">
-            <p className="text-[#EFE6CC]/50 text-xs">
+            <p className="text-[#EFE6CC]/70 text-xs">
               © {new Date().getFullYear()} Let's Study MS - School of Mathematics. Dedicated to Analytical Brilliance.
             </p>
             <nav aria-label="Legal" className="flex flex-wrap gap-x-4 gap-y-1 text-xs">

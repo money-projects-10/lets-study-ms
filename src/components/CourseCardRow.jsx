@@ -110,7 +110,7 @@ const CourseCardRow = ({ items, label = 'Cards', layout = 'scroll' }) => {
                       tabIndex={isOpen ? 0 : -1}
                       className="mt-4 inline-flex items-center gap-2 text-xs font-black uppercase tracking-[0.2em] text-primary hover:text-gold-ink"
                     >
-                      {item.cta || 'Learn more'} <ArrowRight size={14} />
+                      {item.cta || 'Learn more'}<span className="sr-only"> about {item.title}</span> <ArrowRight size={14} aria-hidden="true" />
                     </CardLink>
                   )}
                 </div>

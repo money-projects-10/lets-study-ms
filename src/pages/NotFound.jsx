@@ -23,9 +23,8 @@ const NotFound = () => {
         </div>
 
         <motion.div
-          initial={{ opacity: 0, scale: 0.9 }}
+          initial={false}
           animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.8 }}
           className="text-center max-w-2xl relative z-10"
         >
           <div className="text-[7rem] sm:text-[12rem] font-black leading-none shimmer-text select-none tracking-tighter mb-8 bg-gradient-to-br from-primary to-primary/40 bg-clip-text text-transparent opacity-80">

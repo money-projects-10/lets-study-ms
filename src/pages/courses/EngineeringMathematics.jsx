@@ -202,6 +202,7 @@ const EngineeringMathematics = () => {
       </Helmet>
 
       <Header />
+      <main id="main-content">
 
       {/* Hero Section */}
       <section className="relative py-24 px-4 overflow-hidden border-b border-border">
@@ -211,7 +212,7 @@ const EngineeringMathematics = () => {
         </div>
 
         <div className="container mx-auto text-center relative z-10">
-          <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8 }} className="max-w-5xl mx-auto">
+          <motion.div initial={false} animate={{ opacity: 1, y: 0 }} className="max-w-5xl mx-auto">
             <div className="w-20 h-20 bg-primary/10 rounded-[2rem] flex items-center justify-center mx-auto mb-8 ring-1 ring-primary/20">
               <Award size={40} className="text-primary" />
             </div>
@@ -244,7 +245,7 @@ const EngineeringMathematics = () => {
 
             <motion.div {...fadeInUp} transition={{ duration: 0.6, delay: 0.2 }} className="hidden md:block relative group">
                <div className="absolute -inset-4 bg-primary/20 rounded-[3rem] blur-2xl opacity-50 group-hover:opacity-100 transition duration-700" />
-               <img className="relative w-full h-[500px] rounded-[2.5rem] shadow-2xl object-cover border border-border" alt="Engineering mathematics and GATE mathematics coaching students" loading="lazy" src="https://i.postimg.cc/8chj7RsB/pexels-jeswin-3380743.jpg" />
+               <img className="relative w-full h-[500px] rounded-[2.5rem] shadow-2xl object-cover border border-border" alt="Engineering mathematics and GATE mathematics coaching students" loading="lazy" decoding="async" width="800" height="500" src="https://i.postimg.cc/8chj7RsB/pexels-jeswin-3380743.jpg" />
             </motion.div>
           </div>
         </div>
@@ -407,6 +408,7 @@ const EngineeringMathematics = () => {
           </div>
       </section>
 
+      </main>
       <Footer />
     </div>
 

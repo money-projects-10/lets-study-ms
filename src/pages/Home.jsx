@@ -30,7 +30,7 @@ const MemberCard = ({ member }) => {
           </span>
           <span className="flex-1 min-w-0">
             <span className="block font-bold text-foreground text-lg group-hover:text-primary transition-colors">{member.name}</span>
-            <span className="block font-['Inter',system-ui,sans-serif] text-primary text-xs font-bold uppercase tracking-wide">{member.highlight}</span>
+            <span className="block font-['Inter_Variable','Inter',system-ui,sans-serif] text-primary text-xs font-bold uppercase tracking-wide">{member.highlight}</span>
           </span>
           <ChevronDown size={18} className={`text-primary/60 shrink-0 transition-transform duration-300 lg:hidden ${open ? 'rotate-180' : ''}`} aria-hidden="true" />
         </button>
@@ -377,6 +377,7 @@ const Home = () => {
       </Helmet>
 
       <Header />
+      <main id="main-content">
 
       {/* Hero Section */}
       <section className="relative min-h-[90vh] flex items-center justify-center overflow-hidden py-24">
@@ -403,9 +404,8 @@ const Home = () => {
 
         <div className="container mx-auto px-4 relative z-10 text-center">
           <motion.div
-            initial={{ opacity: 0, scale: 0.8 }}
+            initial={false}
             animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 1.2, ease: [0.23, 1, 0.32, 1] }}
           >
             <h1 className="text-6xl md:text-8xl font-black mb-6 tracking-tight">
               LET'S <span className="shimmer-text pr-2">STUDY </span> MS
@@ -420,9 +420,8 @@ const Home = () => {
             <p className="text-gold text-lg tracking-[0.6em] mb-2" aria-hidden="true">★ ★ ★</p>
 
             <motion.div
-              initial={{ opacity: 0, y: 15 }}
+              initial={false}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.3, duration: 0.8 }}
               className="inline-flex items-center gap-2 px-5 py-2 rounded-full bg-primary/10 border border-primary/20 text-primary text-sm md:text-base font-semibold tracking-wide mt-2 shadow-sm backdrop-blur-sm"
             >
               <Award className="w-4 h-4 text-primary shrink-0" />
@@ -430,10 +429,9 @@ const Home = () => {
             </motion.div>
 
             <motion.p
-              initial={{ opacity: 0, y: 20 }}
+              initial={false}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.5, duration: 1 }}
-              className="text-lg md:text-xl text-muted-foreground italic max-w-2xl mx-auto leading-relaxed mt-8"
+              className="text-lg md:text-xl text-foreground/75 italic max-w-2xl mx-auto leading-relaxed mt-8"
             >
               "Where logical thinking transcends mere numbers, <br className="hidden md:block" />
               shaping the analytical minds of tomorrow."
@@ -522,6 +520,8 @@ const Home = () => {
                     <img
                       src={s.image}
                       alt=""
+                      width="48"
+                      height="48"
                       loading="lazy"
                       className={`w-12 h-12 object-cover rounded-sm transition-all ${active ? '' : 'grayscale opacity-70'}`}
                     />
@@ -557,6 +557,8 @@ const Home = () => {
                     <img
                       src={student.image}
                       alt={`${student.name} - ${student.achievement}`}
+                      width="400"
+                      height="500"
                       loading="lazy"
                       className="relative w-full aspect-[4/5] object-cover rounded-sm"
                     />
@@ -727,9 +729,10 @@ const Home = () => {
         </div>
       </section>
 
+      </main>
       <Footer />
     </div>
   );
 };
 
-export default Home;
+export default Home;

@@ -47,7 +47,7 @@ const Header = () => {
       <div className="container mx-auto flex items-center justify-between h-11 md:h-12 px-4">
         <Link to="/" className="flex items-center gap-2.5 group">
           <img
-            src="/images/logo-badge.png"
+            src="/images/logo-badge.webp"
             alt="Let's Study MS - School of Mathematics Logo"
             width="34"
             height="34"

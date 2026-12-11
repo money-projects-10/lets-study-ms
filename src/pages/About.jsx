@@ -8,7 +8,7 @@ const About = () => (
     path="/about"
     title="About Let's Study MS"
     metaTitle="About Let's Study MS | School of Mathematics, Kolkata"
-    description="Let's Study MS is a mathematics institute in Khardaha, Kolkata, founded in 2022. Faculty from IIT, ISI and IISc prepare students for BSc, MSc, IIT JAM, ISI, TIFR and PhD entrances."
+    description="Maths institute in Khardaha, Kolkata, founded 2022. Faculty from IIT, ISI and IISc prepare students for BSc, IIT JAM, ISI, TIFR and PhD entrances."
     eyebrow="Who we are"
     intro="A School of Mathematics in Khardaha, Kolkata, built by mathematicians from IIT, ISI and IISc to help students move from university mathematics to India's top research institutes."
     schema={{

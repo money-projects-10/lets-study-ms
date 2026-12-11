@@ -96,6 +96,7 @@ const ContactUs = () => {
       </Helmet>
 
       <Header />
+      <main id="main-content">
 
       <section className="relative pt-28 pb-14 md:py-24 px-4 overflow-hidden border-b border-border">
         <div className="absolute inset-0 pointer-events-none">
@@ -104,7 +105,7 @@ const ContactUs = () => {
         </div>
 
         <div className="container mx-auto text-center relative z-10">
-          <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8 }}>
+          <motion.div initial={false} animate={{ opacity: 1, y: 0 }}>
             <h1 className="text-4xl sm:text-5xl md:text-6xl break-words font-black mb-6 shimmer-text tracking-tighter">Get In Touch</h1>
             <p className="text-xl text-muted-foreground max-w-2xl mx-auto leading-relaxed">
               Have questions about our batches? We're here to help you on your mathematical journey.
@@ -237,6 +238,7 @@ const ContactUs = () => {
         </div>
       </section>
 
+      </main>
       <Footer />
     </div>
 

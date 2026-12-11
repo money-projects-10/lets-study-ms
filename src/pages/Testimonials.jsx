@@ -13,49 +13,49 @@ const Testimonials = () => {
       achievement: 'Graduation: Vivekananda College, Thakurpukur | Cracked: JAM AIR 875 (2026), TIFR GS Written (2026), RKMVERI (2026)',
       highlight: 'JAM AIR 875 · TIFR GS Written',
       badge: 'Class of 2026',
-      image: '/images/students/snehasikta-mondal.jpg'
+      image: '/images/students/snehasikta-mondal.webp'
     },
     {
       name: 'Anit Kumar Mondal',
       achievement: 'Graduation: Presidency University | Cracked: HRI (2026), IISER Kolkata (2026)',
       highlight: 'HRI · IISER Kolkata',
       badge: 'Class of 2026',
-      image: '/images/students/anit-kumar-mondal.jpg'
+      image: '/images/students/anit-kumar-mondal.webp'
     },
     {
       name: 'Sayan Neogi',
       achievement: 'Graduation: Scottish Church College, Kolkata | Cracked: JAM AIR 134 (2026), TIFR GS Written (2026), IIT Kanpur (2026), M.Math AIR 31 (ISI Delhi)',
       highlight: 'ISI Delhi M.Math AIR 31 · JAM AIR 134',
       badge: 'Class of 2026',
-      image: '/images/students/sayan-neogi.jpg'
+      image: '/images/students/sayan-neogi.webp'
     },
     {
       name: 'Aditya Pratap Saha',
       achievement: 'Graduation: Future Institute of Engineering and Management | Cracked: GATE DA AIR 91 (2026), IIT Kharagpur (2026)',
       highlight: 'GATE DA AIR 91 · IIT Kharagpur',
       badge: 'Class of 2026',
-      image: '/images/students/aditya-pratap-saha.jpg'
+      image: '/images/students/aditya-pratap-saha.webp'
     },
     {
       name: 'Priyanshu Moyra',
       achievement: "Graduation: St. Paul's Cathedral Mission College | Cracked: RKMVERI (2026), M.Math AIR 16 (ISI Kolkata)",
       highlight: 'ISI Kolkata M.Math AIR 16',
       badge: 'Class of 2026',
-      image: '/images/students/priyanshu-moyra.jpg'
+      image: '/images/students/priyanshu-moyra.webp'
     },
     {
       name: 'Shadaan Hassan',
       achievement: "Graduation: St. Xavier's College | Cracked: JAM AIR 601, TIFR GS Written (2026), IIT Bhubaneswar IPhD (2026), IACS (2026), IISER Mohali IPhD (2026)",
       highlight: 'JAM AIR 601 · IISER Mohali IPhD',
       badge: 'Class of 2026',
-      image: '/images/students/shadaan-hassan.jpg'
+      image: '/images/students/shadaan-hassan.webp'
     },
     {
       name: 'Saikat Saha',
       achievement: 'Graduation: RKM Narendrapur | Cracked: JAM AIR 1038 (2025), NIT Trichy (2025), HRI (2026)',
       highlight: 'HRI (2026) · NIT Trichy',
       badge: 'Class of 2026',
-      image: '/images/students/saikat-saha.jpg'
+      image: '/images/students/saikat-saha.webp'
     },
     {
       name: 'Aritra Raut',
@@ -169,7 +169,7 @@ const Testimonials = () => {
       name: 'Sukhomoy Debnath',
       achievement: "Consultant at KPMG",
       current: 'Currently Consultant at KPMG',
-      image: '/images/Sukhomoy_Debnath.png'
+      image: '/images/students/sukhomoy-debnath.webp'
     }
   ];
 
@@ -199,6 +199,7 @@ const Testimonials = () => {
       </Helmet>
 
       <Header />
+      <main id="main-content">
 
       {/* Hero Section */}
       <section className="relative py-24 px-4 overflow-hidden border-b border-border">
@@ -208,7 +209,7 @@ const Testimonials = () => {
         </div>
 
         <div className="container mx-auto text-center relative z-10">
-          <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8 }} className="max-w-4xl mx-auto">
+          <motion.div initial={false} animate={{ opacity: 1, y: 0 }} className="max-w-4xl mx-auto">
             <div className="w-20 h-20 bg-primary/10 rounded-[2rem] flex items-center justify-center mx-auto mb-8 ring-1 ring-primary/20">
               <Trophy size={40} className="text-primary" />
             </div>
@@ -223,6 +224,7 @@ const Testimonials = () => {
       {/* Achievement Grid */}
       <section className="py-24">
         <div className="container mx-auto px-4">
+          <h2 className="sr-only">Student success stories</h2>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 md:gap-12 lg:gap-16">
             {studentSuccess.map((student, index) => (
               <motion.div
@@ -291,6 +293,7 @@ const Testimonials = () => {
         </div>
       </section>
 
+      </main>
       <Footer />
     </div>
 

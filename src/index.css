@@ -1,5 +1,5 @@
 /* Same type system as ls2mschool.com: Outfit headings, Inter body, Playfair Display italic accents */
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=Cormorant+Garamond:ital,wght@1,500;1,600&display=swap');
+/* Fonts are self-hosted from npm packages (imported in src/main.jsx) so they load from our own domain with no extra round trips. */
 
 @tailwind base;
 @tailwind components;
@@ -64,7 +64,7 @@
 
 @layer base {
   h1, h2, h3, h4, h5, h6, .font-display {
-    font-family: 'Outfit', system-ui, sans-serif;
+    font-family: 'Outfit Variable', 'Outfit', system-ui, sans-serif;
     line-height: 1.15;
   }
 }
@@ -92,7 +92,7 @@
     }
   }
   body {
-    @apply bg-background text-foreground font-['Inter',system-ui,sans-serif] selection:bg-primary/30 selection:text-foreground overflow-x-hidden;
+    @apply bg-background text-foreground font-['Inter_Variable','Inter',system-ui,sans-serif] selection:bg-primary/30 selection:text-foreground overflow-x-hidden;
     -webkit-font-smoothing: antialiased;
   }
 }
@@ -178,3 +178,8 @@
 .prose-info ul { @apply list-disc pl-6 mb-6 space-y-2; }
 .prose-info a { @apply text-primary font-semibold underline decoration-gold/60 underline-offset-4 hover:decoration-gold break-words; }
 .prose-info strong { @apply text-foreground; }
+
+/* Footer wordmark: faint decoration drawn as generated content */
+.footer-wordmark::before {
+  content: "Let's Study MS";
+}
