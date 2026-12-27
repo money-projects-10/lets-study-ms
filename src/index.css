@@ -80,6 +80,14 @@
 }
 
 @layer base {
+  /* Page still scrolls normally (wheel, touch, keyboard); only the scrollbar is hidden. */
+  html {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+  html::-webkit-scrollbar {
+    display: none;
+  }
   @media (pointer: fine) {
     * {
       @apply border-border;
