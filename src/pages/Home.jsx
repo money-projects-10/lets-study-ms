@@ -492,6 +492,14 @@ const Home = () => {
           <div className="mt-12 flex justify-center">
             <DemoCta>Book a Free Demo Class</DemoCta>
           </div>
+          <div className="mt-6 flex justify-center">
+            <a
+              href="/mock-tests.html"
+              className="inline-flex items-center gap-2 px-8 py-3 rounded-full border-2 border-primary text-primary font-black uppercase tracking-widest text-sm hover:bg-primary hover:text-primary-foreground transition-colors duration-300"
+            >
+              Mock Tests <ArrowRight size={18} />
+            </a>
+          </div>
         </div>
       </section>
 
@@ -505,7 +513,8 @@ const Home = () => {
           </motion.div>
 
           <div className="grid lg:grid-cols-12 gap-10 lg:gap-16">
-            <div className="hidden lg:block lg:order-1 lg:col-span-4" role="tablist" aria-label="Students">
+            <div className="hidden lg:block lg:order-1 lg:col-span-4">
+              <div role="tablist" aria-label="Students">
               {testimonials.map((s, i) => {
                 const active = i === activeStudent;
                 return (
@@ -532,6 +541,7 @@ const Home = () => {
                   </button>
                 );
               })}
+              </div>
               <Link
                 to="/testimonials"
                 onClick={() => window.scrollTo(0, 0)}

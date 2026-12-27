@@ -40,6 +40,7 @@ const Header = () => {
     { label: 'Team', action: () => scrollToSection('team') },
     { label: 'Contact Us', path: '/contact' },
     { label: 'Book a Free Demo', path: '/demo' },
+    { label: 'Mock Tests', href: '/mock-tests.html' },
   ];
 
   return (
@@ -63,7 +64,11 @@ const Header = () => {
         <nav className="hidden lg:flex items-center">
           {navItems.map((item, index) => (
             <React.Fragment key={index}>
-              {item.path ? (
+              {item.href ? (
+                <a href={item.href} className={navLinkClass}>
+                  {item.label}
+                </a>
+              ) : item.path ? (
                 <Link
                   to={item.path}
                   className={navLinkClass}
@@ -121,7 +126,15 @@ const Header = () => {
                   />
                 )}
                 
-                {item.path ? (
+                {item.href ? (
+                  <a
+                    href={item.href}
+                    onClick={() => setMobileMenuOpen(false)}
+                    className={`relative z-10 block py-3 px-5 transition-colors duration-300 font-black uppercase text-xs tracking-[0.2em] text-center ${hoveredIndex === index ? 'text-primary' : 'text-foreground/80'}`}
+                  >
+                    {item.label}
+                  </a>
+                ) : item.path ? (
                   <Link
                     to={item.path}
                     onClick={() => setMobileMenuOpen(false)}
