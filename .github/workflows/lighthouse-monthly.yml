@@ -1,0 +1,56 @@
+# Runs Google Lighthouse (mobile) against every page of letsstudyms.com on the 1st of each month,
+# after each deploy, and on demand. If any page scores below 90 in Performance, Accessibility,
+# Best Practices or SEO, it opens a GitHub issue (GitHub emails you) with links to the full reports.
+name: Monthly Lighthouse check
+
+on:
+  schedule:
+    - cron: '30 3 1 * *' # 1st of every month, 9:00 AM India time
+  workflow_run:
+    workflows: [Deploy to Hostinger]
+    types: [completed]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  lighthouse:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Run Lighthouse on every page (3 runs each, median used)
+        id: lhci
+        continue-on-error: true
+        run: npx --yes @lhci/cli@0.17.0 autorun --config=./lighthouserc.json 2>&1 | tee lhci-output.txt
+
+      - name: Open an issue if any score is below 90
+        if: steps.lhci.outcome == 'failure'
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+            const out = fs.readFileSync('lhci-output.txt', 'utf8').replace(/\x1b\[[0-9;]*m/g, '');
+            const failures = out.split('\n').filter((l) => /results? for|failure for|expected|found/i.test(l)).slice(0, 60).join('\n');
+            const links = (out.match(/https:\/\/storage\.googleapis\.com\/\S+/g) || []).join('\n');
+            const date = new Date().toISOString().slice(0, 10);
+            await github.rest.issues.create({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              title: `Lighthouse score below 90 (${date})`,
+              body: `The Lighthouse check found at least one score under 90 on letsstudyms.com.\n\n` +
+                `**What failed**\n\n\`\`\`\n${failures || 'See the run log.'}\n\`\`\`\n\n` +
+                `**Full reports**\n\n${links || 'See the run log.'}\n\n` +
+                `Run log: ${context.serverUrl}/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}`,
+            });
+
+      - name: Mark the run as failed when a score is below 90
+        if: steps.lhci.outcome == 'failure'
+        run: exit 1
