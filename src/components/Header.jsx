@@ -5,7 +5,11 @@ import { motion, AnimatePresence } from 'framer-motion';
 
 // Desktop nav link style (kept as the original design).
 const navLinkClass =
-  'text-foreground/70 hover:text-primary font-bold text-xs uppercase tracking-widest transition-all duration-300 px-4 py-1 rounded-lg hover:bg-primary/5';
+  'text-foreground/70 hover:text-primary font-bold text-xs uppercase tracking-widest transition-all duration-300 px-3 xl:px-4 py-1 rounded-lg hover:bg-primary/5';
+
+// Mock Tests is the one filled button in the menu.
+const navButtonClass =
+  'inline-flex items-center shrink-0 bg-[#043e3a] text-white font-bold uppercase tracking-widest whitespace-nowrap text-xs px-4 lg:px-3 xl:px-4 py-2 rounded-lg transition-all duration-300 hover:bg-[#0a5f59] hover:shadow-md focus:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2';
 
 const Header = () => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -65,7 +69,7 @@ const Header = () => {
           {navItems.map((item, index) => (
             <React.Fragment key={index}>
               {item.href ? (
-                <a href={item.href} className={navLinkClass}>
+                <a href={item.href} className={`${navButtonClass} ml-1 xl:ml-2`}>
                   {item.label}
                 </a>
               ) : item.path ? (
@@ -87,7 +91,10 @@ const Header = () => {
           ))}
         </nav>
 
-        <div className="flex items-center lg:hidden">
+        <div className="flex items-center gap-2 lg:hidden">
+          <a href="/mock-tests.html" className={navButtonClass}>
+            Mock Tests
+          </a>
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             aria-label={mobileMenuOpen ? 'Close menu' : 'Open menu'}
@@ -109,7 +116,8 @@ const Header = () => {
             className="lg:hidden p-4 space-y-1 bg-transparent border-t border-border/20"
             onMouseLeave={() => setHoveredIndex(null)}
           >
-            {navItems.map((item, index) => (
+            {/* Links with an href (Mock Tests) already show as a button beside the menu icon. */}
+            {navItems.filter((item) => !item.href).map((item, index) => (
               <div 
                 key={index} 
                 className="relative"
@@ -126,15 +134,7 @@ const Header = () => {
                   />
                 )}
                 
-                {item.href ? (
-                  <a
-                    href={item.href}
-                    onClick={() => setMobileMenuOpen(false)}
-                    className={`relative z-10 block py-3 px-5 transition-colors duration-300 font-black uppercase text-xs tracking-[0.2em] text-center ${hoveredIndex === index ? 'text-primary' : 'text-foreground/80'}`}
-                  >
-                    {item.label}
-                  </a>
-                ) : item.path ? (
+                {item.path ? (
                   <Link
                     to={item.path}
                     onClick={() => setMobileMenuOpen(false)}

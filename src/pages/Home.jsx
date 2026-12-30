@@ -495,7 +495,7 @@ const Home = () => {
           <div className="mt-6 flex justify-center">
             <a
               href="/mock-tests.html"
-              className="inline-flex items-center gap-2 px-8 py-3 rounded-full border-2 border-primary text-primary font-black uppercase tracking-widest text-sm hover:bg-primary hover:text-primary-foreground transition-colors duration-300"
+              className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full bg-[#043e3a] text-white font-bold uppercase tracking-widest whitespace-nowrap text-sm transition-all duration-300 hover:bg-[#0a5f59] hover:shadow-md focus:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2"
             >
               Mock Tests <ArrowRight size={18} />
             </a>
