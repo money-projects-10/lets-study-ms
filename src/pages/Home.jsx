@@ -4,10 +4,11 @@ import { Link, useLocation } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   BookOpen, Users, Award, TrendingUp,
-  GraduationCap, Brain, Trophy, Target, Quote, ExternalLink, ArrowRight, ArrowUpRight, ChevronDown, ChevronLeft, ChevronRight
+  GraduationCap, Brain, Trophy, Target, ClipboardCheck, Quote, ExternalLink, ArrowRight, ArrowUpRight, ChevronDown, ChevronLeft, ChevronRight
 } from 'lucide-react';
 
 import Header from '@/components/Header';
+import MockTestSection from '@/components/MockTestSection';
 import Footer from '@/components/Footer';
 import CourseCardRow from '@/components/CourseCardRow';
 import DemoCta from '@/components/DemoCta';
@@ -73,16 +74,9 @@ const Home = () => {
   const whyJoinUsItems = [
     {
       icon: BookOpen,
-      title: 'Expert Faculty',
-      description: 'Learn from experienced mathematicians and educators with proven track records in competitive exam preparation.',
+      title: 'Expert Faculty with Comprehensive Curriculum',
+      description: 'Learn from experienced mathematicians through structured courses that cover every topic, step by step.',
       link: '#team', // Scroll to Team section
-      isExternal: false
-    },
-    {
-      icon: Target,
-      title: 'Comprehensive Curriculum',
-      description: 'Our structured courses cover all topics systematically, ensuring no stone is left unturned in your preparation.',
-      link: '/courses/foundation-batch', // Link to Foundation Page
       isExternal: false
     },
     {
@@ -98,6 +92,14 @@ const Home = () => {
       description: 'Helping students practice and refine their interviewing skills in a realistic, low-pressure environment.',
       link: 'https://www.youtube.com/playlist?list=PLsXv7MTc8v3ZKulf2ng-4jwVEkxvPOjYu',
       isExternal: true
+    },
+    {
+      icon: ClipboardCheck,
+      title: 'Mock Tests',
+      description: "Test yourself before the real exam. Take Let's Study MS mock tests online and find the topics that need more practice.",
+      page: '/mock-tests.html', // Static page outside the React routes, so it needs a normal link
+      cta: 'Start a mock test',
+      isExternal: false
     }
   ];
 
@@ -454,10 +456,10 @@ const Home = () => {
               description: item.description,
               icon: item.icon,
               path: item.link && item.link.startsWith('/') ? item.link : undefined,
-              href: item.link && !item.link.startsWith('/') ? item.link : undefined,
+              href: item.page || (item.link && !item.link.startsWith('/') ? item.link : undefined),
               external: item.isExternal,
               panelLabel: item.isExternal ? 'Watch' : 'Find out more',
-              cta: item.isExternal ? 'Open playlist' : item.link && item.link.startsWith('/') ? 'Explore' : undefined,
+              cta: item.cta ? item.cta : item.isExternal ? 'Open playlist' : item.link && item.link.startsWith('/') ? 'Explore' : undefined,
             }))}
           />
         </div>
@@ -492,17 +494,10 @@ const Home = () => {
           <div className="mt-12 flex justify-center">
             <DemoCta>Book a Free Demo Class</DemoCta>
           </div>
-          <div className="mt-6 flex justify-center">
-            <a
-              href="/mock-tests.html"
-              className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full bg-[#043e3a] text-white font-bold uppercase tracking-widest whitespace-nowrap text-sm transition-all duration-300 hover:bg-[#0a5f59] hover:shadow-md focus:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2"
-            >
-              Mock Tests <ArrowRight size={18} />
-            </a>
-          </div>
         </div>
       </section>
 
+      <MockTestSection />
 
       {/* Success Stories Section */}
       <section id="success-stories" className="py-24 lg:py-32 bg-background scroll-mt-24">

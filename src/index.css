@@ -131,6 +131,10 @@
   transition: transform 0.25s ease-out, width 0.3s, height 0.3s, border-color 0.3s, box-shadow 0.3s;
 }
 
+/* The dark green cursor would vanish on the dark green Mock Tests card, so it turns gold there. */
+body:has(.mock-band:hover) .cursor-dot { @apply bg-gold; }
+body:has(.mock-band:hover) .cursor-outline { border-color: hsl(var(--gold)) !important; }
+
 /* Interactive Animations */
 .animate-float {
   animation: float 6s ease-in-out infinite;
