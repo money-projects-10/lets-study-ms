@@ -30,7 +30,7 @@ jobs:
       - run: npm run build
 
       # The live .htaccess on Hostinger holds the redirects and caching rules. Keep it as it is.
-      - name: Upload dist/ to public_html
+      - name: Upload dist/ to the live site folder
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:
           server: ${{ secrets.FTP_SERVER }}
@@ -38,7 +38,7 @@ jobs:
           password: ${{ secrets.FTP_PASSWORD }}
           protocol: ftps
           local-dir: ./dist/
-          server-dir: ./public_html/
+          server-dir: ./domains/letsstudyms.com/public_html/
           exclude: |
             **/.git*
             **/.git*/**
