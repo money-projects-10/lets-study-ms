@@ -38,7 +38,8 @@ jobs:
           password: ${{ secrets.FTP_PASSWORD }}
           protocol: ftps
           local-dir: ./dist/
-          server-dir: ./domains/letsstudyms.com/public_html/
+          # The FTP login starts in ~/public_html, which is not the live site, so go up one level first.
+          server-dir: ../domains/letsstudyms.com/public_html/
           exclude: |
             **/.git*
             **/.git*/**
